@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 3s linear infinite;
+}
+
+.animate-scroll-right {
+  animation: scroll-right 15s linear infinite;
+}
+
+/* Solution Card Styles */
+.s-solution {
+  position: relative;
+}
+
+.s-solution-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1D1D1B;
+  margin-bottom: 0.5rem;
+}
+
+.s-solution-title-text {
+  display: block;
+}
+
+.s-solution-title-extra {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1D1D1B;
+}
+
+.s-solution-text {
+  font-size: 0.875rem;
+  color: #374151;
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+
+.s-solution-text .line {
+  display: block;
+  text-align: start;
+  position: relative;
+  margin-bottom: 0.25rem;
+}
+
+.s-solution-text .line-inner {
+  display: block;
+  text-align: start;
+  position: relative;
+}
+
+.s-solution-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1D1D1B;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.s-solution-link-text {
+  display: inline-block;
+}
+
+.arrow-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+}
