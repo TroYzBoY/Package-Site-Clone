@@ -1,11 +1,20 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, useInView } from 'framer-motion'
 import coffeeCupImg from '../../assets/images/coffee cup.jpg'
 import cupHolderImg from '../../assets/images/cup holder.jpg'
 import dessertCupImg from '../../assets/images/dessert cup.jpg'
 import flatLidImg from '../../assets/images/flat lid.jpg'
 
 export default function AboutAndProducts() {
+  const aboutRef = useRef(null)
+  const missionRef = useRef(null)
+  const visionRef = useRef(null)
+  const productsRef = useRef(null)
+  const isAboutInView = useInView(aboutRef, { once: true, amount: 0.3 })
+  const isMissionInView = useInView(missionRef, { once: true, amount: 0.3 })
+  const isVisionInView = useInView(visionRef, { once: true, amount: 0.3 })
+  const isProductsInView = useInView(productsRef, { once: true, amount: 0.2 })
   const products = [
     {
       id: 1,
@@ -40,24 +49,40 @@ export default function AboutAndProducts() {
   return (
     <div style={{ backgroundColor: 'rgb(255,253,245)' }}>
       {/* About Section */}
-      <section className="py-16 border-b border-gray-500">
+      <section ref={aboutRef} className="py-16 border-b border-gray-500">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6 leading-tight">
+              <motion.h2 
+                initial={{ opacity: 0, y: 30 }}
+                animate={isAboutInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+                transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+                className="text-4xl md:text-5xl font-bold text-gray-800 mb-6 leading-tight"
+              >
                 Committed to Excellence,<br />always Innovating
-              </h2>
+              </motion.h2>
             </div>
             <div>
-              <p className="text-lg text-gray-700 mb-6">
-                Remarkable packaging is our promise to you. What doesn't meet Yucca standards is refined until it does.
-              </p>
-              <Link
-                to="/about"
-                className="inline-block bg-black text-white px-8 py-3 rounded-md font-medium hover:bg-gray-800 transition-colors"
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                animate={isAboutInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+                className="text-lg text-gray-700 mb-6"
               >
-                About us
-              </Link>
+                Remarkable packaging is our promise to you. What doesn't meet Yucca standards is refined until it does.
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={isAboutInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.6, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+              >
+                <Link
+                  to="/about"
+                  className="inline-block bg-black text-white px-8 py-3 rounded-md font-medium hover:bg-gray-800 transition-colors"
+                >
+                  About us
+                </Link>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -67,15 +92,27 @@ export default function AboutAndProducts() {
       <section>
         <div className="space-y-0">
           {/* Mission */}
-          <div className="max-w-7xl mx-auto px-6">
+          <div ref={missionRef} className="max-w-7xl mx-auto px-6">
             <div className="grid md:grid-cols-2 gap-12 items-start py-12">
               <div>
-                <h3 className="text-xl font-semibold text-gray-900">Our Mission</h3>
+                <motion.h3 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isMissionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="text-xl font-semibold text-gray-900"
+                >
+                  Our Mission
+                </motion.h3>
               </div>
               <div>
-                <p className="text-gray-700">
+                <motion.p 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isMissionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="text-gray-700"
+                >
                   We provide world-class, compliant packaging from trusted global partners to food service, food processing, and agricultural businesses across the globe.
-                </p>
+                </motion.p>
               </div>
             </div>
           </div>
@@ -83,15 +120,27 @@ export default function AboutAndProducts() {
           <div className="w-full border-b border-gray-500"></div>
 
           {/* Vision */}
-          <div className="max-w-7xl mx-auto px-6 ">
+          <div ref={visionRef} className="max-w-7xl mx-auto px-6 ">
             <div className="grid md:grid-cols-2 gap-12 items-start py-12">
               <div>
-                <h3 className="text-xl font-semibold text-gray-900">Our Vision</h3>
+                <motion.h3 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isVisionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="text-xl font-semibold text-gray-900"
+                >
+                  Our Vision
+                </motion.h3>
               </div>
               <div>
-                <p className="text-gray-700">
+                <motion.p 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isVisionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="text-gray-700"
+                >
                   To be the trusted, industry-leading packaging supplier, known for ethical practices, reliable supply and dedication to sustainable innovation.
-                </p>
+                </motion.p>
               </div>
             </div>
           </div>
@@ -99,9 +148,14 @@ export default function AboutAndProducts() {
       </section>
 
       {/* New Products Section */}
-      <section className="py-16">
+      <section ref={productsRef} className="py-16">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex justify-between items-center mb-8">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={isProductsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+            className="flex justify-between items-center mb-8"
+          >
             <h2 className="text-4xl font-bold text-gray-900">New Products</h2>
             <Link
               to="/shop"
@@ -109,7 +163,7 @@ export default function AboutAndProducts() {
             >
               Shop now
             </Link>
-          </div>
+          </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {products.map((product) => (
@@ -119,7 +173,7 @@ export default function AboutAndProducts() {
                 className="group flex flex-col"
               >
                 {/* Product Box */}
-                <div className="bg-white rounded-lg overflow-hidden hover:shadow-lg transition-shadow relative">
+                <div className="bg-white rounded-lg overflow-hidden hover: transition-shadow relative">
                   <div className="h-68 flex items-center justify-center relative overflow-hidden" style={{ backgroundColor: 'rgb(247,244,235)' }}>
                     <img
                       src={product.image}

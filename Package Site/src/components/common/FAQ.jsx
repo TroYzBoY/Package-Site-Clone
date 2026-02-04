@@ -1,8 +1,13 @@
-import React, { useState } from 'react'
+import React, { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, useInView } from 'framer-motion'
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null)
+  const titleRef = useRef(null)
+  const faqRef = useRef(null)
+  const isTitleInView = useInView(titleRef, { once: true, amount: 0.3 })
+  const isFaqInView = useInView(faqRef, { once: true, amount: 0.2 })
 
   const faqs = [
     {
@@ -32,12 +37,16 @@ export default function FAQ() {
   }
 
   return (
-    <section className="py-16" style={{ backgroundColor: 'rgb(255,253,245)' }}>
+    <section className="py-16 relative z-20" style={{ backgroundColor: 'rgb(255,253,245)' }}>
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-12">
           {/* Left Side - Title */}
           <div>
-            <h2
+            <motion.h2
+              ref={titleRef}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isTitleInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
               className="text-gray-900"
               style={{
                 fontSize: '3.2rem',
@@ -50,21 +59,32 @@ export default function FAQ() {
               }}
             >
               Frequently asked questions
-            </h2>
-            <Link
-              to="/faq"
-              className="inline-block bg-black text-white px-6 py-3 rounded-md font-medium hover:bg-gray-800 transition-colors"
+            </motion.h2>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isTitleInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              View all
-            </Link>
+              <Link
+                to="/faq"
+                className="inline-block bg-black text-white px-6 py-3 rounded-md font-medium hover:bg-gray-800 transition-colors"
+              >
+                View all
+              </Link>
+            </motion.div>
           </div>
 
           {/* Right Side - FAQ List */}
-          <div>
+          <div ref={faqRef}>
             {faqs.map((faq, index) => (
-              <div key={index}>
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isFaqInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.6, delay: index * 0.1, ease: [0.25, 0.1, 0.25, 1] }}
+              >
                 <button
-                  onClick={() => toggleFAQ(index)}
+
                   className="group w-full flex items-center justify-between py-4 border-b border-gray-300 hover:opacity-80 transition-opacity text-left"
                 >
                   <span className="text-gray-900 font-medium pr-4 transition-transform duration-300 group-hover:translate-x-2">{faq.question}</span>
@@ -77,7 +97,7 @@ export default function FAQ() {
                     {faq.answer}
                   </div>
                 )}
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

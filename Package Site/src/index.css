@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
 @keyframes scroll-left {
   0% {
     transform: translateX(0);
@@ -19,11 +24,11 @@
 }
 
 .animate-scroll-left {
-  animation: scroll-left 3s linear infinite;
+  animation: scroll-left 5s linear infinite;
 }
 
 .animate-scroll-right {
-  animation: scroll-right 15s linear infinite;
+  animation: scroll-right 5s linear infinite;
 }
 
 /* Solution Card Styles */

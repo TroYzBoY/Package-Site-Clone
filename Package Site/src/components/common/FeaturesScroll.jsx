@@ -28,45 +28,63 @@ export default function FeaturesScroll() {
 
         {/* Desktop Marquees */}
         <div className="s-marquees desktop-only hidden lg:block relative z-10 space-y-8 w-full">
-          {/* Top row - scrolls left */}
+          {/* Top row - scrolls right */}
           <div className="s-marquee overflow-hidden">
-            <div className="s-marquee-loop flex animate-scroll-left">
-              {['rewards', 'Yucca Direct (B2B)', 'Quality', 'Branding', 'Yucca Rewards', 'Packaging', 'Sustainable', 'Innovation', 'Partnerships', 'Custom Packaging'].map((item, index) => (
-                <div key={`top-${index}`} className="s-marquee-item flex-shrink-0 px-8">
-                  <span className="s-marquee-text font-medium text-lg text-gray-900">
+            <div className="s-marquee-loop flex animate-scroll-right">
+              {/* First set */}
+              <div className="flex gap-8 whitespace-nowrap ">
+                {['rewards', 'Yucca Direct (B2B)', 'Quality', 'Branding', 'Yucca Rewards', 'Packaging', 'Sustainable', 'Innovation', 'Partnerships', 'Custom Packaging'].map((item, index) => (
+                  <span key={`top-first-${index}`} className="text-5xl text-gray-900">
                     {item}
                   </span>
-                </div>
-              ))}
+                ))}
+              </div>
               {/* Duplicate for seamless loop */}
-              {['rewards', 'Yucca Direct (B2B)', 'Quality', 'Branding', 'Yucca Rewards', 'Packaging', 'Sustainable', 'Innovation', 'Partnerships', 'Custom Packaging'].map((item, index) => (
-                <div key={`top-dup-${index}`} className="s-marquee-item flex-shrink-0 px-8">
-                  <span className="s-marquee-text font-medium text-lg text-gray-900">
+              <div className="flex gap-8 whitespace-nowrap ml-8">
+                {['rewards', 'Yucca Direct (B2B)', 'Quality', 'Branding', 'Yucca Rewards', 'Packaging', 'Sustainable', 'Innovation', 'Partnerships', 'Custom Packaging'].map((item, index) => (
+                  <span key={`top-second-${index}`} className="text-5xl text-gray-900">
                     {item}
                   </span>
-                </div>
-              ))}
+                ))}
+              </div>
+              {/* Third set for smoother loop */}
+              <div className="flex gap-8 whitespace-nowrap ml-8">
+                {['rewards', 'Yucca Direct (B2B)', 'Quality', 'Branding', 'Yucca Rewards', 'Packaging', 'Sustainable', 'Innovation', 'Partnerships', 'Custom Packaging'].map((item, index) => (
+                  <span key={`top-third-${index}`} className="text-5xl text-gray-900">
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Bottom row - scrolls right */}
+          {/* Bottom row - scrolls left */}
           <div className="s-marquee overflow-hidden">
-            <div className="s-marquee-loop flex animate-scroll-right">
-              {['rewards', 'Yucca Direct (B2B)', 'Quality', 'Branding', 'Yucca Rewards', 'Packaging', 'Sustainable', 'Innovation', 'Partnerships', 'Custom Packaging'].map((item, index) => (
-                <div key={`bottom-${index}`} className="s-marquee-item flex-shrink-0 px-8">
-                  <span className="s-marquee-text font-medium text-lg text-gray-900">
+            <div className="s-marquee-loop flex animate-scroll-left">
+              {/* First set */}
+              <div className="flex gap-8 whitespace-nowrap">
+                {['rewards', 'Yucca Direct (B2B)', 'Quality', 'Branding', 'Yucca Rewards', 'Packaging', 'Sustainable', 'Innovation', 'Partnerships', 'Custom Packaging'].map((item, index) => (
+                  <span key={`bottom-first-${index}`} className="text-5xl text-gray-900">
                     {item}
                   </span>
-                </div>
-              ))}
+                ))}
+              </div>
               {/* Duplicate for seamless loop */}
-              {['rewards', 'Yucca Direct (B2B)', 'Quality', 'Branding', 'Yucca Rewards', 'Packaging', 'Sustainable', 'Innovation', 'Partnerships', 'Custom Packaging'].map((item, index) => (
-                <div key={`bottom-dup-${index}`} className="s-marquee-item flex-shrink-0 px-8">
-                  <span className="s-marquee-text font-medium text-lg text-gray-900">
+              <div className="flex gap-8 whitespace-nowrap ml-8">
+                {['rewards', 'Yucca Direct (B2B)', 'Quality', 'Branding', 'Yucca Rewards', 'Packaging', 'Sustainable', 'Innovation', 'Partnerships', 'Custom Packaging'].map((item, index) => (
+                  <span key={`bottom-second-${index}`} className="text-5xl text-gray-900">
                     {item}
                   </span>
-                </div>
-              ))}
+                ))}
+              </div>
+              {/* Third set for smoother loop */}
+              <div className="flex gap-8 whitespace-nowrap ml-8">
+                {['rewards', 'Yucca Direct (B2B)', 'Quality', 'Branding', 'Yucca Rewards', 'Packaging', 'Sustainable', 'Innovation', 'Partnerships', 'Custom Packaging'].map((item, index) => (
+                  <span key={`bottom-third-${index}`} className=" text-5xl text-gray-900">
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -76,21 +94,30 @@ export default function FeaturesScroll() {
           {marqueeRows.map((row, rowIndex) => (
             <div key={rowIndex} className="s-marquee overflow-hidden">
               <div className="s-marquee-loop flex animate-scroll-left">
-                {row.map((item, index) => (
-                  <div key={`mobile-${rowIndex}-${index}`} className="s-marquee-item flex-shrink-0 px-6">
-                    <span className="s-marquee-text font-medium text-base text-gray-900">
+                {/* First set */}
+                <div className="flex gap-6 whitespace-nowrap">
+                  {row.map((item, index) => (
+                    <span key={`mobile-${rowIndex}-first-${index}`} className="font-medium text-lg text-gray-900">
                       {item}
                     </span>
-                  </div>
-                ))}
+                  ))}
+                </div>
                 {/* Duplicate for seamless loop */}
-                {row.map((item, index) => (
-                  <div key={`mobile-dup-${rowIndex}-${index}`} className="s-marquee-item flex-shrink-0 px-6">
-                    <span className="s-marquee-text font-medium text-base text-gray-900">
+                <div className="flex gap-6 whitespace-nowrap ml-6">
+                  {row.map((item, index) => (
+                    <span key={`mobile-${rowIndex}-second-${index}`} className="font-medium text-lg text-gray-900">
                       {item}
                     </span>
-                  </div>
-                ))}
+                  ))}
+                </div>
+                {/* Third set for smoother loop */}
+                <div className="flex gap-6 whitespace-nowrap ml-6">
+                  {row.map((item, index) => (
+                    <span key={`mobile-${rowIndex}-third-${index}`} className="font-medium text-lg text-gray-900">
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}

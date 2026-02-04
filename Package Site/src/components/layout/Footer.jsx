@@ -1,18 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import logoIcon from '../../assets/images/logo-icon.svg'
-import footerImage1 from '../../assets/images/footer-image-1.jpg'
-import footerImage2 from '../../assets/images/footer-image-2.jpg'
-import footerImage3 from '../../assets/images/footer-image-3.jpg'
 
 export default function Footer() {
-  const footerBoxes = [
-    { id: 'logo', type: 'svg', src: logoIcon },
-    { id: 'image1', type: 'image', src: footerImage1 },
-    { id: 'image2', type: 'image', src: footerImage2 },
-    { id: 'image3', type: 'image', src: footerImage3 }
-  ]
-
   return (
     <footer className="relative" style={{ backgroundColor: 'rgb(255,253,245)' }}>
       <div className="border-t" style={{ borderColor: 'rgb(18,39,29)' }}>
@@ -61,36 +50,6 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* 4 Boxes Section */}
-      <div className="grid grid-cols-4 gap-0 w-full">
-        {footerBoxes.map((box) => (
-          <div
-            key={box.id}
-            className="relative group cursor-pointer flex items-center justify-center"
-            style={{
-              height: '200px',
-              backgroundColor: 'rgb(255,253,245)'
-            }}
-          >
-            <div className="w-32 h-32 md:w-40 md:h-40 rounded-[25px] overflow-hidden border border-[rgb(18,39,29)] transition-all duration-300 group-hover:rounded-[100px] flex items-center justify-center">
-              {box.type === 'svg' ? (
-                <img
-                  src={box.src}
-                  alt="Logo"
-                  className="w-24 h-24 object-contain transition-transform duration-300 group-hover:scale-110"
-                />
-              ) : (
-                <img
-                  src={box.src}
-                  alt={`Footer image ${box.id}`}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                />
-              )}
-            </div>
-          </div>
-        ))}
       </div>
 
       {/* WhatsApp Icon - Fixed Bottom Right */}

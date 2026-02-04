@@ -1,5 +1,6 @@
-import React, { useState } from 'react'
+import React, { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { useScroll, useTransform, motion, useInView } from 'framer-motion'
 import foodServiceBg from '../../assets/images/food-service-bg.jpg'
 import foodProcessingBg from '../../assets/images/food-processing-bg.jpg'
 import agricultureBg from '../../assets/images/agriculture-bg.jpg'
@@ -8,6 +9,16 @@ export default function SolutionsWithBg() {
     const [hoveredCard, setHoveredCard] = useState(null)
     const [hoveredCardIndex, setHoveredCardIndex] = useState(null)
     const [lastHoveredIndex, setLastHoveredIndex] = useState(null)
+    const sectionRef = useRef(null)
+    const cardsRef = useRef(null)
+    const isInView = useInView(cardsRef, { once: true, amount: 0.3 })
+
+    // Parallax effect for background - track scroll relative to this section
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ["start end", "end start"]
+    })
+    const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"])
 
     const solutions = [
         {
@@ -38,24 +49,26 @@ export default function SolutionsWithBg() {
 
     return (
         <section
+            ref={sectionRef}
             className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden"
         >
             {/* Dynamic Background Image */}
-            <div className="absolute inset-0 transition-all duration-500 ease-in-out z-0">
-                <div
-                    className="h-full w-full bg-cover bg-center bg-no-repeat"
+            <div className="absolute inset-0 transition-all duration-500 ease-in-out z-0 overflow-hidden">
+                <motion.div
+                    className="h-[130%] w-full bg-cover bg-center bg-no-repeat"
                     style={{
                         backgroundImage: `url(${hoveredCard || defaultBgImage})`,
                         opacity: 1,
-                        transition: 'opacity 0.5s ease-in-out, background-image 0.5s ease-in-out'
+                        transition: 'opacity 0.5s ease-in-out, background-image 0.5s ease-in-out',
+                        y: bgY
                     }}
-                ></div>
+                ></motion.div>
             </div>
 
 
 
             {/* 3 Grid Cards */}
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 flex items-center justify-center">
+            <div ref={cardsRef} className="relative z-10 w-full max-w-7xl mx-auto px-6 flex items-center justify-center">
                 <div className="grid md:grid-cols-3 gap-8 justify-items-center items-center">
                     {solutions.map((solution, index) => {
                         const isCurrentlyHovered = hoveredCardIndex === index
@@ -63,8 +76,15 @@ export default function SolutionsWithBg() {
                         const isHovered = isCurrentlyHovered || (isLastHovered && hoveredCardIndex === null)
 
                         return (
-                            <div
+                            <motion.div
                                 key={solution.id}
+                                initial={{ opacity: 0, y: 50 }}
+                                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                                transition={{
+                                    duration: 0.6,
+                                    delay: index * 0.2,
+                                    ease: [0.25, 0.1, 0.25, 1]
+                                }}
                                 className="group relative rounded-lg overflow-hidden transition-all duration-300 cursor-pointer flex items-center justify-center"
                                 style={{
                                     width: isHovered ? "100%" : "300px",
@@ -151,7 +171,7 @@ export default function SolutionsWithBg() {
                                         Tell me more →
                                     </Link>
                                 </div>
-                            </div>
+                            </motion.div>
                         )
                     })}
                 </div>
